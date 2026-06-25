@@ -3,7 +3,7 @@ from django.db import models
 
 class User(AbstractUser):
     is_driver=models.BooleanField(default=False)
-    
+
 class Stop(models.Model):
     stop_id = models.CharField(max_length=20, unique=True)
     short_id = models.IntegerField()
@@ -41,6 +41,13 @@ class Route(models.Model):
     def __str__(self):
         return f"{self.route_name} ({self.route_id})"
 
+class Trip(models.Model):
+    route = models.ForeignKey(Route, on_delete=models.CASCADE)
+    start_time = models.PositiveIntegerField()
+    end_time = models.PositiveIntegerField()
+    trip_duration = models.PositiveIntegerField()
+    trip_id = models.CharField(max_length=20, unique=True)
+    
 class RouteStop(models.Model):
     route = models.ForeignKey(Route, on_delete=models.CASCADE)
     stop = models.ForeignKey(Stop, on_delete=models.CASCADE)

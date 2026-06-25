@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.shortcuts import render
-from django.http import JsonResponse,HttpResponse
-from .models import Route, Stop, RouteStop
+from django.http import JsonResponse
+from .models import Route, Stop, RouteStop, Trip
 from .utils import route_details
 
 def get_or_create_stop(stop_data):
@@ -75,5 +75,16 @@ def import_route(request):
     for index, stop_data in enumerate(stop_sequence):
         stop = get_or_create_stop(stop_data)
         route_stops.append(RouteStop(route=route, stop=stop, order=index))
-    RouteStop.objects.bulk_create(route_stops)
+    RouteStop.objects.bulk_create(route_stops)    
+    trips_data = payload.get("trips", [])
+    for trip_data in trips_data:
+        Trip.objects.update_or_create(
+            trip_id=trip_data["trip_id"],
+            defaults={
+                "route": route,
+                "start_time": trip_data.get("start_time"),
+                "end_time": trip_data.get("end_time"),
+                "trip_duration": trip_data.get("trip_duration"),
+            },
+        )        
     return JsonResponse({"route_id": route.route_id,"stops": len(route_stops)},status=201)
