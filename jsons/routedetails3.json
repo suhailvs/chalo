@@ -1,0 +1,598 @@
+{
+    "route": {
+        "subCategory": "TOWN_TO_TOWN",
+        "route_id": "0IxkfZMw",
+        "routePassEnabled": false,
+        "shortTripEnabled": false,
+        "reverse_routeId": "",
+        "last_stop": {
+            "localeMap": {},
+            "stop_lon": 76.21014,
+            "city": "KERALA",
+            "stop_id": "pUEvXzth",
+            "transport_type": "bus",
+            "stop_code": "4",
+            "stop_lat": 10.51789,
+            "stop_address": "Veliyannur, Thrissur",
+            "short_id": 1789587,
+            "station_type": "BUS",
+            "stop_name": "Thrissur Bus Stand"
+        },
+        "isFreeRide": false,
+        "serviceCategory": "ORDINARY",
+        "stopSequenceWithDetails": [{
+            "localeMap": {},
+            "stop_lon": 76.64947,
+            "city": "KERALA",
+            "stop_id": "rvErHuZY",
+            "transport_type": "bus",
+            "stop_lat": 10.76738,
+            "stop_address": "Pudupalli Theruvu, Nurani, Palakkad",
+            "short_id": 2362663,
+            "station_type": "BUS",
+            "stop_name": "Palakkad Bus Stand"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.65769,
+            "city": "KERALA",
+            "stop_id": "ZnNacAfy",
+            "transport_type": "bus",
+            "stop_code": "18896",
+            "stop_lat": 10.76778,
+            "stop_address": "Sultanpet, Palakkad",
+            "short_id": 948516,
+            "station_type": "BUS",
+            "stop_name": "District Hospital Palakkad"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.65988,
+            "city": "KERALA",
+            "stop_id": "USpjKndP",
+            "transport_type": "bus",
+            "stop_lat": 10.76516,
+            "stop_address": "Kenathuparambu, Kunathurmedu, Palakkad",
+            "short_id": 1655730,
+            "station_type": "BUS",
+            "stop_name": "Palakkad Kotta Maithanam"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.6656712828207,
+            "city": "KERALA",
+            "stop_id": "CLgjOLDg",
+            "transport_type": "bus",
+            "stop_lat": 10.759424400508198,
+            "stop_address": "Manapullikavu, Palakkad",
+            "short_id": 652442,
+            "station_type": "BUS",
+            "stop_name": "Manapullikavu"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.66229,
+            "city": "KERALA",
+            "stop_id": "kLHNvxcp",
+            "transport_type": "bus",
+            "stop_lat": 10.75143,
+            "stop_address": "Kadamkode, Kalmandapam, Palakkad",
+            "short_id": 1410134,
+            "station_type": "BUS",
+            "stop_name": "Government Medical College Palakkad"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.64636,
+            "city": "KERALA",
+            "stop_id": "zXHvUXmc",
+            "transport_type": "bus",
+            "stop_code": "283",
+            "stop_lat": 10.7397,
+            "stop_address": "Salem - Kochi Highway, Kannadi-I",
+            "short_id": 1656605,
+            "station_type": "BUS",
+            "stop_name": "Kazhaparambu"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.61789,
+            "city": "KERALA",
+            "stop_id": "xkGHRFFy",
+            "transport_type": "bus",
+            "stop_code": "7217",
+            "stop_lat": 10.73692,
+            "stop_address": "Service Road, Kannadi-I",
+            "short_id": 883051,
+            "station_type": "BUS",
+            "stop_name": "Kannanur"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.6011172720294,
+            "city": "KERALA",
+            "stop_id": "lHKyrNYE",
+            "transport_type": "bus",
+            "stop_code": "4355",
+            "stop_lat": 10.718837605689417,
+            "stop_address": "Kochi - Salem Highway, Kuzhalmannam",
+            "short_id": 1016695,
+            "station_type": "BUS",
+            "stop_name": "Kuzhalmannam"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.595,
+            "city": "KERALA",
+            "stop_id": "vFgOiFMe",
+            "transport_type": "bus",
+            "stop_lat": 10.70859,
+            "stop_address": "Kulavanmukku, Kuzhalmannam",
+            "short_id": 1655284,
+            "station_type": "BUS",
+            "stop_name": "Kulavanmukku"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.57907,
+            "city": "KERALA",
+            "stop_id": "KQnDEOXC",
+            "transport_type": "bus",
+            "stop_lat": 10.68315,
+            "stop_address": "Kuzhalmannam-I, Kerala 678702, India",
+            "short_id": 881113,
+            "station_type": "BUS",
+            "stop_name": "Chithali"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.57052351318599,
+            "city": "KERALA",
+            "stop_id": "nFcWOjtZ",
+            "transport_type": "bus",
+            "stop_code": "8584",
+            "stop_lat": 10.65712186175203,
+            "stop_address": "Kochi - Salem Highway, Erimayur",
+            "short_id": 880605,
+            "station_type": "BUS",
+            "stop_name": "Erimayur"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.56134,
+            "city": "KERALA",
+            "stop_id": "NhZHZckW",
+            "transport_type": "bus",
+            "stop_code": "10834",
+            "stop_lat": 10.64806,
+            "stop_address": "National Highway 544, Alathur",
+            "short_id": 943792,
+            "station_type": "BUS",
+            "stop_name": "Thrippalur"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.54642799330614,
+            "city": "KERALA",
+            "stop_id": "FfuNzaJc",
+            "transport_type": "bus",
+            "stop_code": "9256",
+            "stop_lat": 10.645568319670724,
+            "stop_address": "Kochi - Salem Highway, Alathur",
+            "short_id": 1013376,
+            "station_type": "BUS",
+            "stop_name": "Alathur"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.52133,
+            "city": "KERALA",
+            "stop_id": "CroADIVe",
+            "transport_type": "bus",
+            "stop_lat": 10.63596,
+            "stop_address": "Erattakulam, Kavasseri-I",
+            "short_id": 926391,
+            "station_type": "BUS",
+            "stop_name": "Erattakulam Alathur"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.5136651462865,
+            "city": "KERALA",
+            "stop_id": "BFBjnuSa",
+            "transport_type": "bus",
+            "stop_code": "8301",
+            "stop_lat": 10.629591076047635,
+            "stop_address": "Kochi - Salem Highway, Kavasseri-I",
+            "short_id": 1357647,
+            "station_type": "BUS",
+            "stop_name": "Azeezia Hospital"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.48419,
+            "city": "KERALA",
+            "stop_id": "sMXbSLKF",
+            "transport_type": "bus",
+            "stop_code": "1508",
+            "stop_lat": 10.5926,
+            "stop_address": "Vadakkencherry Bazar Road, Vadakkencherry",
+            "short_id": 1020065,
+            "station_type": "BUS",
+            "stop_name": "Vadakkenchery Cherupushpam"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.48162,
+            "city": "KERALA",
+            "stop_id": "YunlQLto",
+            "transport_type": "bus",
+            "stop_lat": 10.59364,
+            "stop_address": "Karayankadu, Vadakkencherry",
+            "short_id": 1012965,
+            "station_type": "BUS",
+            "stop_name": "Rayoal Junction"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.47662,
+            "city": "KERALA",
+            "stop_id": "xxKwFkKC",
+            "transport_type": "bus",
+            "stop_code": "30258",
+            "stop_lat": 10.59038,
+            "stop_address": "Vadakkenchery Flyover, Vadakkencherry",
+            "short_id": 947980,
+            "station_type": "BUS",
+            "stop_name": "Thankam Theatre Vadakkenchery"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.43052909631251,
+            "city": "KERALA",
+            "stop_id": "rxvrfgTR",
+            "transport_type": "bus",
+            "stop_code": "8100",
+            "stop_lat": 10.582713052495428,
+            "stop_address": "Panthalampadam, Palakkad",
+            "short_id": 885245,
+            "station_type": "BUS",
+            "stop_name": "Panthalam Padam"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.41317362975357,
+            "city": "KERALA",
+            "stop_id": "QkdSdeEp",
+            "transport_type": "bus",
+            "stop_code": "978",
+            "stop_lat": 10.578650633884976,
+            "stop_address": "Vaniyampara, Kerala 678683, India",
+            "short_id": 886865,
+            "station_type": "BUS",
+            "stop_name": "Vaniyampara Check Post"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.40492994467124,
+            "city": "KERALA",
+            "stop_id": "vtRXgRej",
+            "transport_type": "bus",
+            "stop_code": "64167",
+            "stop_lat": 10.576713173627493,
+            "stop_address": "Avinashi - Tiruppur - Palladam - Pollachi - Cochin Road, Vaniyampara",
+            "short_id": 1033318,
+            "station_type": "BUS",
+            "stop_name": "Vaniyampara"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.35877747821573,
+            "city": "KERALA",
+            "stop_id": "QyiPnnlv",
+            "transport_type": "bus",
+            "stop_code": "21410",
+            "stop_lat": 10.56238568110176,
+            "stop_address": "Pananchery, Kerala 680652, India",
+            "short_id": 886916,
+            "station_type": "BUS",
+            "stop_name": "Chuvanna Mannu"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.32692,
+            "city": "KERALA",
+            "stop_id": "eAmAkfZv",
+            "transport_type": "bus",
+            "stop_lat": 10.55611,
+            "stop_address": "Pattikkad, Kerala 680652, India",
+            "short_id": 880687,
+            "station_type": "BUS",
+            "stop_name": "Pattikkad"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.30543,
+            "city": "KERALA",
+            "stop_id": "xDXdYaje",
+            "transport_type": "bus",
+            "stop_code": "8563",
+            "stop_lat": 10.54936,
+            "stop_address": "Mudikkode, Pananchery",
+            "short_id": 865170,
+            "station_type": "BUS",
+            "stop_name": "Mudikkode"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.2886,
+            "city": "KERALA",
+            "stop_id": "BuvxhEES",
+            "transport_type": "bus",
+            "stop_lat": 10.54445,
+            "stop_address": "Vellanikkara, Thrissur",
+            "short_id": 945388,
+            "station_type": "BUS",
+            "stop_name": "Thottapady Mannuthy"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.26210328631262,
+            "city": "KERALA",
+            "stop_id": "KDpqDFSZ",
+            "transport_type": "bus",
+            "stop_code": "8204",
+            "stop_lat": 10.533547080119405,
+            "stop_address": "Pananchakam Colony, Mannuthy, Thrissur",
+            "short_id": 617692,
+            "station_type": "BUS",
+            "stop_name": "Mannuthy"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.22759,
+            "city": "KERALA",
+            "stop_id": "xjUuvbED",
+            "transport_type": "bus",
+            "stop_lat": 10.52214,
+            "stop_address": "East Fort, Paravattani, Thrissur",
+            "short_id": 1655807,
+            "station_type": "BUS",
+            "stop_name": "Jubilee Mission Hospital"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.22556,
+            "city": "KERALA",
+            "stop_id": "FJMuLYJE",
+            "transport_type": "bus",
+            "stop_code": "7441",
+            "stop_lat": 10.52287,
+            "stop_address": "East Fort, Pallikkulam, Thrissur",
+            "short_id": 945386,
+            "station_type": "BUS",
+            "stop_name": "East Fort"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.21532795833586,
+            "city": "KERALA",
+            "stop_id": "nvEAADNa",
+            "transport_type": "bus",
+            "stop_code": "10",
+            "stop_lat": 10.515365117399197,
+            "stop_address": "Veliyannur, Thrissur",
+            "short_id": 1635383,
+            "station_type": "BUS",
+            "stop_name": "Sakthan Stand"
+        }, {
+            "localeMap": {},
+            "stop_lon": 76.21014,
+            "city": "KERALA",
+            "stop_id": "pUEvXzth",
+            "transport_type": "bus",
+            "stop_code": "4",
+            "stop_lat": 10.51789,
+            "stop_address": "Veliyannur, Thrissur",
+            "short_id": 1789587,
+            "station_type": "BUS",
+            "stop_name": "Thrissur Bus Stand"
+        }],
+        "via": "Kuzhalmannam,Alathur,Vadakkenchery,Mannuthy",
+        "isPremiumBusRoute": false,
+        "internalName": "790063",
+        "routeNamingScheme": "via",
+        "isLive": "false",
+        "localeMap": {},
+        "mTicketEnabled": false,
+        "first_stop": {
+            "localeMap": {},
+            "stop_lon": 76.64947,
+            "city": "KERALA",
+            "stop_id": "rvErHuZY",
+            "transport_type": "bus",
+            "stop_lat": 10.76738,
+            "stop_address": "Pudupalli Theruvu, Nurani, Palakkad",
+            "short_id": 2362663,
+            "station_type": "BUS",
+            "stop_name": "Palakkad Bus Stand"
+        },
+        "totalDistance": 0,
+        "so": 2,
+        "direction": "UP",
+        "ttStatus": 0,
+        "stopPassEnabled": false,
+        "agency_name": "KSRTC",
+        "route_name": "Palakkad-Thrissur",
+        "hasFrequencyTrips": false,
+        "spf": ["TTO"],
+        "short_id": 12505,
+        "polyIndicesForStops": [],
+        "tt_type": 0,
+        "ticketingAllowed": true,
+        "direction_stop": {
+            "localeMap": {},
+            "stop_lon": 76.21014,
+            "city": "KERALA",
+            "stop_id": "pUEvXzth",
+            "transport_type": "bus",
+            "stop_code": "4",
+            "stop_lat": 10.51789,
+            "stop_address": "Veliyannur, Thrissur",
+            "short_id": 1789587,
+            "station_type": "BUS",
+            "stop_name": "Thrissur Bus Stand"
+        },
+        "ttSid": 0,
+        "transport_type": "bus",
+        "isAirportRoute": false,
+        "station_type": "BUS",
+        "polyline": "q|u`AqryrM?WR?D^LXn@`AF^BVIz@G`@QH]FoAJa@FA_@Mk@u@}A]_AWaBIKa@qDKg@IMBOJID?V_@TSnB}DbAyBrA_DLu@b@oBXyA?ON}@AQMK]KYMwB]}BsCSi@@m@LkBJ[p@kBDE`@KxC?|BJhA}Dj@iALGb@e@p@u@hAeBR{@TmAd@}CP_@b@i@rDsB`BcAbAi@j@c@hBkBdBqAz@u@jAs@hB{@^[RSAwAUsAO{A@_BFo@n@sCNkAxDnFdHnJbCjCfD|CzAhAn@^PXfCtA~BfAvBz@zDfAZHhJ~BzFzAxIjCh@TfEnAxBn@xAf@|Ar@nAt@~AnAjAjAhAzAtA`Cr@dB\\nA`@~Bl@`F\\fEN`Cx@vIfA`NRzCXvBLb@?r@JtA`Epg@xApQbC`ZVlFDdAAjEw@dk@MxKBxARfCZpB^xAl@|AF?v@nAxArB?\\xGbJxDbFlDxExE`Gt@x@`Av@|@l@lAl@n@V`HjBlAZpBr@xBhAtBbBtRrP|R|RjCbCJBNHjBxArA|ANRdA`B|BvDlAbBpAtAfA`AbAv@jBjAtBbAhCbAvKrCbRpEbB^dAZvMdDnNnD|EnA~@\\vBnAFLnJbF|JnFrDrB~@p@xH`HfBtAHLjBtAzEjEjBzA~GnG~ClClAlAzDjDbGtFj@d@jAv@~Ar@bAZbB\\hNxBfInAlD`@xLfAfJv@jCZ|B`@|EpAxO~E^NrBp@~HjCxIzCbCrAfEbCzAj@rA\\v@J~MxAvB`@nCp@fKzCzH`Bj@JvB`@~EjApA`@~At@nAv@lA|@pAnA`PzQ|@pAvEjJfCbGtAbDbAjCTz@nA|FvChMpAjF\\fCL`BD~A]hSYbGCfCFlANhBb@tBr@dC\\|AeA^a@`@Ub@Ut@WrAeBhKMdAKh@oAYsAA]Da@Je@cB_@kB[}@i@cC}@mBMo@[uCGu@?a@LyDAw@I_B?aBL}@Zo@v@gAnAoC^aAXuAZaEFwBN{@fAeDDo@CUe@wAMw@OsBBc@FWTc@`@m@t@qAj@oAf@w@h@mANy@Pa@dAkFZuADYZ_ATi@r@wBFi@C{@K[wAcCmAcCaA{Ay@aBW_@eCVs@CwCu@aEaBI@fCfFt@dB\\n@~@zBTv@Tj@hArCVr@zAxG|@~D|CrMX`BZfDBp@A|CKzCG`FGrCUzFCdB@dCN`BZ|Al@bC@VI?b@jBl@|Bn@|ChAnI~@xHx@|HrAtKjA|Ip@bFt@vEr@rFdB|Lf@nDb@lBl@|Af@|@vAvBdFhHdG~IZ^bI~KlApBBC?@AJVf@v@vCdAfEZ`A\\tAXhAx@bDVp@Vh@x@xAlApApAfAvDrCFFxAt@l@VRFrC`ARDv@VtC~@hIjCpExAnBh@lATP@f@Ff@DT@hGd@vARrA\\bAb@r@`@j@`@z@v@h@n@d@x@dArBx@bBLVv@|AXd@pAzAdA|@fBrAlEbDVPtAdANLxAfAr@p@z@dAZf@Vf@n@dBPt@TpA\\zBLz@`@hBd@|AXp@FPt@~Ap@hALRb@l@tA~AlAfANLJHt@j@lA~@hBlAt@d@v@\\TNnA`@jEfAjA`@`@P~Az@dBfAhDxBjJ|FPJJF|FnDtD~Bl@\\fHpEj@b@z@t@fAxAj@jAJTNZj@pAPb@n@nAv@~An@`A|AnBHJZ^jBxB~@hAn@r@l@t@pGxHtBbCp@~@VHLHXTXXj@t@PRh@n@~@fAZ`@jA_ATYz@qAVg@f@cBH{@P{@Bg@B?YjCKn@[bAoApBq@v@{@j@n@r@xK|MbAxAn@lAl@rAj@pB\\nBFf@Hp@H|A?rBEhB[tFi@|Gm@fFyBpSK|B?pAPlIA~Ai@jGY|@]d@SrAIbACdAB|AT~AXbARh@^t@jAnB|@z@^fAPdBHf@Rp@hAlDZrAJr@t@fMJbF@tE?jCJjBTdBXdAzBjGhHpRfGhQt@nBbCnFf@lA^hAt@pBNh@Lx@Nh@R|B@pAChCOhFGfCD|APbBVrAXhAlApDd@nA~AxE@ARl@h@jBX`Az@pDH^l@vDtD|XJv@t@~FLz@RbAd@nBZfArA|El@tBd@~BPxABh@Bl@Bx@BxAVjIDpAVdCHz@@NBb@LjBLtAJtBBn@LbCLnBJx@TlAvAbFHVTl@\\lANp@RDVjATrAHr@ZdE@PGAXxE\\lEN`BChABxBJpA?b@MdDc@|DMvAe@bEIfBBvBR|DRnCD~@b@vBt@xBj@z@bAdAvCjBpEjC`Ap@hA~@l@z@n@vAN`@TjALpARtEV~BZvBN`ADhBBzGLzCL`FPvE^fJLnCVpCf@jDTdERx@h@`AZ`@|@~@p@h@zExCp@j@`BnBlCzDnMbQpApBtAzCl@jBXlARzAV|CRbF`@rMNxBXdB`D~O@Jj@zCz@hGD`COlCUxAy@bD_AzC{@dDWfBEv@ChBB~@TxBXrAz@hCtKzRbAdC^Xr@lBtAlEj@|B~@xEv@xFEn@nAhMr@fILpAl@|Ch@tB|BvG`@tAr@pBV|@Nt@Tr@P`BDbEIlFCPUhIK?k@`SAVA\\AjDFrB\\hCRdAPj@Pj@f@hArAzCzAfDRl@Rh@^xARbAXhBXzCp@`Fb@~DXrBzA|HNj@Tj@x@zAnDrE^b@~@jAz@rAXj@Zt@nAdEd@dBv@hCTGz@rCvBfHXbA|@~CNl@`A|DNt@N`A\\hBN`A\\xCf@pFJbBDjAN~IAvDDbBFpAB\\Dn@J~@VdBd@dB`B|ExAzDXl@^n@b@p@dAbA`@Xb@Z@ApA|@fGnDnCdBKLjDbCdAbAn@t@j@bAp@nA^fAtAxEbAjExA~Ep@lAvBhDTd@\\dAPtAB|@?~@MnEIrKA~CHfDLfBRlBv@jEl@pCV~AHjA?r@UdHEbATnA@jALlAX`AjAbCzFtJtBzCdDjEtC`DpBrBxCrCfAz@p@\\n@RQjAMZXfBxElJn@dA^`@vAx@^XZ^fBtA~DxDxEdErA`AhA|@lBbBVXxAfBt@rAb@fAn@bBhAfC\\fAN|@JbDAlBKzAa@lEOhDAvAKdC?d@GfAGpA@hEFbAh@tCZdA^|@lAhCzB~Fr@`BbCvEpAtBzAzB`@|@VbA@n@WvBSlAOZsAjBgAlBaBlDk@|AgBlHg@xBk@lDS|@LFMGSz@gAfD[~@CXI\\DHANGDI^KBBc@ECAC@CDCDB`@Gx@C|CDZBXDZFBELED@FH?HEJ@T@ZBt@Fh@Lz@n@lCTz@Vt@Xn@j@pADD@Fh@n@Zd@b@h@z@nAfArAxC|CfErEDFj@t@hAhB`A|ALRJVBN?LBFALD~@?|B@`@JdBJJ~AF?TFdAGeAaBDMHg@lAY~@}@bCa@nAs@~BG^Gr@B^Fh@?XC^SrAGLJnH?f@EPSFS@a@ACg@Gm@EK"
+    },
+    "trips": [{
+        "special_features": [],
+        "start_time": 34200,
+        "trip_id": "vnxkuiqP",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 44641,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 34500,
+        "trip_id": "ucDZHJdg",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 44941,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 37800,
+        "trip_id": "sqnNpQiR",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 48241,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 43200,
+        "trip_id": "JrSHVPQS",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 53641,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 55800,
+        "trip_id": "ghGcxvFn",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 66241,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 60000,
+        "trip_id": "NnDDQyoZ",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 70441,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 61200,
+        "trip_id": "tEcVxkxQ",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 71641,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 63900,
+        "trip_id": "XVKuiOgw",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 74341,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }, {
+        "special_features": [],
+        "start_time": 72600,
+        "trip_id": "XWXVPGuI",
+        "agency_name": "KSRTC",
+        "isFrequencyTrip": false,
+        "end_time": 83041,
+        "spf": [],
+        "type": 0,
+        "trip_duration": 10441,
+        "extrapolated": true
+    }],
+    "timings": [{
+        "start_time": 34200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 34500,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 37800,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 43200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 55800,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 60000,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 61200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 63900,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 72600,
+        "isFrequency": false,
+        "extrapolated": true
+    }],
+    "timeTable": [{
+        "start_time": 34200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 34500,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 37800,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 43200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 55800,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 60000,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 61200,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 63900,
+        "isFrequency": false,
+        "extrapolated": true
+    }, {
+        "start_time": 72600,
+        "isFrequency": false,
+        "extrapolated": true
+    }]
+}

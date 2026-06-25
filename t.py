@@ -62,25 +62,26 @@ def seat_availability():
     response = requests.post(url, headers=COMMON_HEADERS|headers, json=payload)
     print(response.json())
 
-def route_live():
-    url = API_URL+'/vasudha/track/route-live-info/palakkad/jeBEoISp'
+def route_live(route,stop):
+    url = API_URL+f'/vasudha/track/route-live-info/palakkad/{route}?stopIds={stop}'
     headers = {
         'sec-ch-ua-platform': '"Linux"',
-        'Referer': 'https://chalo.com/app/live-tracking/route-map/jeBEoISp',
+        'Referer': 'https://chalo.com/app/live-tracking/route-map/{route}',
         'sec-ch-ua': '"Google Chrome";v="149", "Chromium";v="149", "Not)A;Brand";v="24"',
         'sec-ch-ua-mobile': '?0',
         'x-type': 'pass',
         'source': '1',
         'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
         'Accept': 'application/json',
-    }
-    params = {'stopIds': 'XuXwGDOD',}
-    response = requests.get(url, headers=headers, params=params)
+    }    
+    response = requests.get(url, headers=headers)
     print(response.json())
 
 def route_details(route):
+    '''
+    Get full route details. all stops for a route.
+    '''
     url = API_URL+'/scheduler_v4/v4/palakkad/routedetailslive'
-
     headers = {
         'accept': 'application/json',
         'accept-language': 'en-US,en;q=0.9',
@@ -96,7 +97,6 @@ def route_details(route):
         'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
         'x-type': 'pass',
     }
-
     cookies = {
         '_gcl_au': '1.1.1984223656.1782373503',
         '_fbp': 'fb.1.1782373503545.596836865874114001',
@@ -105,14 +105,15 @@ def route_details(route):
         '_ga_SEWPQ4G3XZ': 'GS2.1.s1782373509$o1$g1$t1782376462$j46$l0$h0',
         'mp_b1925cf6c0b3db7d5f3904a66abf8ec7_mixpanel': '{"distinct_id":"fb3bd81658762d8ea2b2a083d861d659","$device_id":"69b9c059-6e28-4b09-a3e8-f941e2c18f3f","$initial_referrer":"https://chalo.com/chalo-app/track-your-bus-live","$initial_referring_domain":"chalo.com","__mps":{},"__mpso":{},"__mpus":{},"__mpa":{},"__mpu":{},"__mpr":[],"__mpap":[],"$user_id":"fb3bd81658762d8ea2b2a083d861d659","clientSource":"PWA","appVersionCode":"1001","selected language":"English","timeZone":"+05:30","deviceId":"fb3bd81658762d8ea2b2a083d861d659","mailId":"","phone":"7356775981","gender":"","firstName":"","lastName":"","mobileNumber":"7356775981","userId":"7356775981","selectedCity":"palakkad"}',
     }
-
     params = {'route_id': route,'day': 'thursday'}
-
     response = requests.get(url, headers=headers, cookies=cookies, params=params)
-
     print(response.status_code)
     print(response.json())
-# busses_in_radius
+    
+# busses_in_radius()
 # seat_availability()
-# route_live()
-route_details('0LqyMUEF')
+# route_live('0LqyMUEF','sMXbSLKF')
+# route_live('0IxkfZMw','sMXbSLKF')
+
+# route_details('0LqyMUEF')
+route_details('0IxkfZMw')
