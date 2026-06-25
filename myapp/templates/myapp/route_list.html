@@ -1,10 +1,31 @@
 {% extends "base.html" %}
 
 {% block title %}Routes{% endblock %}
-
+{% block css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+{% endblock %}
 {% block content %}
 <div class="container py-4">
-
+  <!--0zaaDPur--> 
+  <form action="/import-route/" method="GET">
+    <div class="card p-4" style="max-width: 420px;">
+      <h6 class="mb-3">
+        <i class="ti ti-route me-1"></i> Import route
+      </h6>
+      <div class="d-flex gap-2">
+        <input
+          name="route"
+          type="text"
+          class="form-control font-monospace"
+          placeholder="0IxkfZMw"
+        />
+        <button type="submit" class="btn btn-primary d-flex align-items-center gap-1 text-nowrap">
+          <i class="ti ti-download"></i> Import
+        </button>
+      </div>
+      <small class="text-muted mt-2">Enter the route ID to import</small>
+    </div>
+  </form>
   <h2 class="mb-4">Routes</h2>
 
   <div class="text-muted mb-2">

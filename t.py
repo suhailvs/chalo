@@ -1,5 +1,5 @@
-import requests
-from myapp.utils import route_details
+import requests, json
+from myapp.utils import route_details, route_live
 API_URL='https://chalo.com/app/api'
 COMMON_HEADERS = {
     'accept': 'application/json',
@@ -62,25 +62,45 @@ def seat_availability():
     response = requests.post(url, headers=COMMON_HEADERS|headers, json=payload)
     print(response.json())
 
-def route_live(route,stop):
-    url = API_URL+f'/vasudha/track/route-live-info/palakkad/{route}?stopIds={stop}'
+def routes():
+    cookies = {
+        '_gcl_au': '1.1.1984223656.1782373503',
+        '_fbp': 'fb.1.1782373503545.596836865874114001',
+        '_ga': 'GA1.1.1496000061.1782373504',
+        '_ga_5PRF9T2GLN': 'GS2.1.s1782373504$o1$g0$t1782373506$j58$l0$h0',
+        '_ga_SEWPQ4G3XZ': 'GS2.1.s1782403570$o4$g1$t1782406802$j45$l0$h0',
+    }
+
     headers = {
-        'sec-ch-ua-platform': '"Linux"',
-        'Referer': 'https://chalo.com/app/live-tracking/route-map/{route}',
-        'sec-ch-ua': '"Google Chrome";v="149", "Chromium";v="149", "Not)A;Brand";v="24"',
-        'sec-ch-ua-mobile': '?0',
-        'x-type': 'pass',
+        'accept': 'application/json',
+        'accept-language': 'en-US,en;q=0.9',
+        'priority': 'u=1, i',
+        'referer': 'https://chalo.com/app/live-tracking/trip-planner-stops/:id',
         'source': '1',
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
-        'Accept': 'application/json',
-    }    
-    response = requests.get(url, headers=headers)
+        'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
+        'x-type': 'pass',
+    }
+
+    params = {
+        'day': '25-06-2026',
+        'station_type': 'transit',
+        'location': json.dumps({"lon": 76.6548, "lat": 10.7867}), # from: palakkad
+        'str': 'Kannanur',
+    }
+
+    response = requests.get(
+        'https://chalo.com/app/api/scheduler_v4/v5/palakkad/search',
+        params=params,
+        headers=headers,
+        cookies=cookies,
+    )
+
     print(response.json())
+
     
 # busses_in_radius()
 # seat_availability()
-# route_live('0LqyMUEF','sMXbSLKF')
-# route_live('0IxkfZMw','sMXbSLKF')
+# print(route_live('0IxkfZMw','sMXbSLKF'))
 
-# route_details('0LqyMUEF')
-route_details('0IxkfZMw','thursday')
+# route_details('0IxkfZMw','thursday')
+routes()

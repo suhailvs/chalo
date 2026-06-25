@@ -1,5 +1,21 @@
 import requests
 
+def route_live(route,stop):
+    url = f'https://chalo.com/app/api/vasudha/track/route-live-info/palakkad/{route}?stopIds={stop}'
+    headers = {
+        'sec-ch-ua-platform': '"Linux"',
+        'Referer': f'https://chalo.com/app/live-tracking/route-map/{route}',
+        'sec-ch-ua': '"Google Chrome";v="149", "Chromium";v="149", "Not)A;Brand";v="24"',
+        'sec-ch-ua-mobile': '?0',
+        'x-type': 'pass',
+        'source': '1',
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36',
+        'Accept': 'application/json',
+    }    
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+
 def route_details(route,day):
     '''
     Get full route details. all stops for a route.

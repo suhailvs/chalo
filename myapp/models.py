@@ -47,6 +47,34 @@ class Trip(models.Model):
     end_time = models.PositiveIntegerField()
     trip_duration = models.PositiveIntegerField()
     trip_id = models.CharField(max_length=20, unique=True)
+
+    @staticmethod
+    def format_seconds_as_time(seconds):
+        hours, remainder = divmod(seconds, 3600)
+        minutes, _seconds = divmod(remainder, 60)
+        period = "AM" if hours < 12 else "PM"
+        display_hour = hours % 12 or 12
+        return f"{display_hour}:{minutes:02d} {period}"
+
+    @staticmethod
+    def format_seconds_as_duration(seconds):
+        hours, remainder = divmod(seconds, 3600)
+        minutes, _seconds = divmod(remainder, 60)
+        if hours:
+            return f"{hours} hr {minutes} min"
+        return f"{minutes} min"
+
+    @property
+    def start_time_display(self):
+        return self.format_seconds_as_time(self.start_time)
+
+    @property
+    def end_time_display(self):
+        return self.format_seconds_as_time(self.end_time)
+
+    @property
+    def trip_duration_display(self):
+        return self.format_seconds_as_duration(self.trip_duration)
     
 class RouteStop(models.Model):
     route = models.ForeignKey(Route, on_delete=models.CASCADE)

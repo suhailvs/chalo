@@ -1,8 +1,11 @@
+import json
+from datetime import datetime, timezone, timedelta
 from django.db import transaction
 from django.shortcuts import render
-from django.http import JsonResponse
+from django.http import JsonResponse,HttpResponse
+from django.template.loader import render_to_string
 from .models import Route, Stop, RouteStop, Trip
-from .utils import route_details
+from .utils import route_details, route_live
 
 def get_or_create_stop(stop_data):
     stop, _created = Stop.objects.update_or_create(
@@ -36,7 +39,35 @@ def route_map(request,pk):
 def route_detail(request, pk):
     route = Route.objects.get(id=pk)
     stops = route.routestop_set.select_related("stop").order_by("order")
-    return render(request, "myapp/route_detail.html", {"route": route,"route_stops": stops})
+    trips = route.trip_set.order_by("start_time")
+    return render(request, "myapp/route_detail.html", {"route": route,"route_stops": stops, "trips": trips})
+
+
+def stop_tracking(request):
+    stop_id = request.GET['stop']
+    route_id = request.GET['route']
+    raw_data = route_live(route_id,stop_id)['routeLiveInfo']
+    # raw_data = {
+    #     '00TZy7IsUrsFz': '{"_longitude":76.49731,"eta":204,"vNo":"RSM562","psId":"BFBjnuSa","_isHalted":false,"_latitude":10.610695,"psTime":1782400468834,"tS":1782400640832,"sId":"sMXbSLKF"}',
+    #     '00RfpZwmslqfv': '{"_longitude":76.21028,"eta":28,"vNo":"RAK581","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517712,"psTime":1780914406392,"tS":1780915558386,"sId":"pUEvXzth"}',
+    # }
+    IST = timezone(timedelta(hours=5, minutes=30))
+    ms_to_time = lambda ms: datetime.fromtimestamp(ms / 1000, tz=IST).strftime('%H:%M:%S')
+    vehicles = []
+    for trip_id, json_str in raw_data.items():
+        v = {k.lstrip('_'): val for k, val in json.loads(json_str).items()}
+        v['trip_id'] = trip_id
+        v['psTime_fmt'] = ms_to_time(v['psTime'])
+        v['tS_fmt'] = ms_to_time(v['tS'])
+        v['eta_min'] = v['eta'] // 60
+        v['eta_sec'] = v['eta'] % 60
+        rs = RouteStop.objects.filter(route__route_id=route_id,stop__stop_id=v['psId']).first()
+        v['psName'] = rs.stop.stop_name if rs else '-'
+        v['order'] = rs.order
+        vehicles.append(v)
+    vehicles.sort(key=lambda v: v['order'])
+    html = render_to_string('myapp/tracking_partial.html', {'vehicles': vehicles, 'stop_id': stop_id})
+    return HttpResponse(html)
 
 @transaction.atomic
 def import_route(request):

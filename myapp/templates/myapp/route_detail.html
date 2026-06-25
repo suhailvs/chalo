@@ -46,11 +46,48 @@
     </p>
   {% endif %}
 
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Trips <span class="text-muted">({{ trips.count }})</span></h4>
+  </div>
+
+  <div class="table-responsive mb-4">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Start</th>
+          <th scope="col">End</th>
+          <th scope="col">Duration</th>
+          <th scope="col" class="text-end">Trip ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for trip in trips %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ trip.start_time_display }}</td>
+            <td>{{ trip.end_time_display }}</td>
+            <td>{{ trip.trip_duration_display }}</td>
+            <td class="text-end"><code>{{ trip.trip_id }}</code></td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-muted">No trips found for this route.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
   <h4 class="mb-3">Stops <span class="text-muted">({{ route_stops.count }})</span></h4>
 
-  <ul class="list-group">
-    {% for rs in route_stops %}
-      <li class="list-group-item d-flex justify-content-between align-items-start">
+ <ul class="list-group">
+  {% for rs in route_stops %}
+    <li class="list-group-item d-flex flex-column px-3 py-2 stop-item"
+        data-stop-id="{{ rs.stop.stop_id }}">
+
+      <!-- existing row -->
+      <div class="d-flex justify-content-between align-items-start w-100">
         <div class="d-flex">
           <span class="badge bg-primary rounded-circle me-3 d-flex align-items-center justify-content-center"
                 style="width: 28px; height: 28px;">
@@ -61,14 +98,47 @@
             <div class="small text-muted">{{ rs.stop.stop_address }}</div>
           </div>
         </div>
-        <span class="badge bg-light text-dark border">
-          {{ rs.stop.stop_id }}
-        </span>
-      </li>
-    {% empty %}
-      <li class="list-group-item text-muted">No stops found for this route.</li>
-    {% endfor %}
+        <span class="badge bg-light text-dark border">{{ rs.stop.stop_id }}</span>
+      </div>
+
+      <!-- tracking panel injected here -->
+      <div class="tracking-panel mt-2" style="display:none;"></div>
+
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No stops found for this route.</li>
+  {% endfor %}
   </ul>
 
 </div>
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+  $(document).on('click', '.stop-item', function () {
+    const $item = $(this);
+    const $panel = $item.find('.tracking-panel');
+    const stopId = $item.data('stop-id');
+
+    // toggle off if already open
+    if ($panel.is(':visible')) {
+      $panel.slideUp();
+      return;
+    }
+
+    // close any other open panels
+    $('.tracking-panel').slideUp();
+
+    $.ajax({
+      url: `/tracking/stop/?stop=${stopId}&route={{route.route_id}}`,
+      success: function (data) {
+        $panel.html(data).slideDown();
+      },
+      error: function () {
+        $panel.html('<div class="small text-danger">Failed to load tracking data.</div>').slideDown();
+      }
+    });
+  });
+</script>
 {% endblock %}
