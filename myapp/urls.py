@@ -3,7 +3,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("",views.home),
-    path("<int:pk>/", views.route_map),
+    path("",views.route_list),
+    path("route_map/<int:pk>/", views.route_map, name="route_map"),
+    path("route_detail/<int:pk>/", views.route_detail, name="route_detail"),
     path("import-route/", views.import_route, name="import_route"),
 ]

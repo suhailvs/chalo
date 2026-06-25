@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ route.route_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h2 class="mb-1">{{ route.route_name }}</h2>
+      <div class="text-muted">
+        Route ID: <code>{{ route.route_id }}</code>
+        &middot; Short ID: {{ route.short_id }}
+      </div>
+    </div>
+    <div class="text-end">
+      {% if route.isPremiumBusRoute %}
+        <span class="badge bg-warning text-dark">Premium</span>
+      {% endif %}
+      <span class="badge bg-secondary">{{ route.direction }}</span>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="small text-muted">Sub Category</div>
+      <div>{{ route.subCategory }}</div>
+    </div>
+    <div class="col-md-3">
+      <div class="small text-muted">Service Category</div>
+      <div>{{ route.serviceCategory }}</div>
+    </div>
+    <div class="col-md-3">
+      <div class="small text-muted">First Stop</div>
+      <div>{{ route.first_stop.stop_name|default:"-" }}</div>
+    </div>
+    <div class="col-md-3">
+      <div class="small text-muted">Last Stop</div>
+      <div>{{ route.last_stop.stop_name|default:"-" }}</div>
+    </div>
+  </div>
+
+  {% if route.via %}
+    <p class="mb-4">
+      <span class="text-muted">Via:</span> {{ route.via }}
+    </p>
+  {% endif %}
+
+  <h4 class="mb-3">Stops <span class="text-muted">({{ route_stops.count }})</span></h4>
+
+  <ul class="list-group">
+    {% for rs in route_stops %}
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div class="d-flex">
+          <span class="badge bg-primary rounded-circle me-3 d-flex align-items-center justify-content-center"
+                style="width: 28px; height: 28px;">
+            {{ forloop.counter }}
+          </span>
+          <div>
+            <div class="fw-semibold">{{ rs.stop.stop_name }}</div>
+            <div class="small text-muted">{{ rs.stop.stop_address }}</div>
+          </div>
+        </div>
+        <span class="badge bg-light text-dark border">
+          {{ rs.stop.stop_lat }}, {{ rs.stop.stop_lon }}
+        </span>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">No stops found for this route.</li>
+    {% endfor %}
+  </ul>
+
+</div>
+{% endblock %}

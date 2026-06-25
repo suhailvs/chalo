@@ -20,8 +20,9 @@ def get_or_create_stop(stop_data):
     )
     return stop
 
-def home(request):
-    return HttpResponse('<form action="/import-route/"><input name="route" placeholder="0IxkfZMw"/><input type="submit"/></form>')
+def route_list(request):
+    routes = Route.objects.select_related("first_stop", "last_stop").order_by("route_name")
+    return render(request, "myapp/route_list.html", {"routes": routes})
 
 def route_map(request,pk):
     route = Route.objects.get(id=pk)
@@ -31,6 +32,11 @@ def route_map(request,pk):
         for s in stops
     ]
     return render(request, 'myapp/map.html', {'polyline': route.polyline,'stops': stops_json})
+
+def route_detail(request, pk):
+    route = Route.objects.get(id=pk)
+    stops = route.routestop_set.select_related("stop").order_by("order")
+    return render(request, "myapp/route_detail.html", {"route": route,"route_stops": stops})
 
 @transaction.atomic
 def import_route(request):

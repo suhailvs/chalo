@@ -1,22 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="referrer" content="no-referrer">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <!-- decode encoded polyline -->
-    <script src="https://unpkg.com/@mapbox/polyline/src/polyline.js"></script>
-</head>
-<body>
-    <h1>ROUTE MAP</h1>
-    <div id="map" style="height: 600px;"></div>
+{% extends "base.html" %}
 
+{% block css %}
+ <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+{% endblock %}
+{% block content %}
+<div id="map" style="height: 600px;"></div>
+{% endblock %}
+{% block js %}
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@mapbox/polyline/src/polyline.js"></script>
     <script>
         const encoded = "{{ polyline|escapejs }}";  // pass from Django view
 
         // decode to [[lat, lng], ...] 
         const coords = polyline.decode(encoded);
-
+        const stops = {{ stops|safe }};
         const map = L.map('map').setView(coords[0], 13);
 
         L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
@@ -28,8 +26,14 @@
         // draw the route
         L.polyline(coords, { color: 'blue', weight: 4 }).addTo(map);
 
+        // add stop markers
+        stops.forEach(stop => {
+            L.marker([stop.lat, stop.lng])
+            .bindPopup(stop.name)
+            .addTo(map);
+        });
         // fit map to route bounds
         map.fitBounds(coords);
     </script>
-</body>
-</html>
+{% endblock %}
+    
