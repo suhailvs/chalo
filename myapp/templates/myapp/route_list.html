@@ -60,8 +60,8 @@
             <td><code>{{ route.route_id }}</code></td>
             <td><span class="badge bg-secondary">{{ route.direction }}</span></td>
             <td>{{ route.subCategory }}</td>
-            <td>{{ route.first_stop.stop_name|default:"-" }}</td>
-            <td>{{ route.last_stop.stop_name|default:"-" }}</td>
+            <td>{{ route.first_stop.display_name|default:"-" }}</td>
+            <td>{{ route.last_stop.display_name|default:"-" }}</td>
             <td class="text-end">
               <a href="{% url 'route_detail' route.id %}" class="btn btn-sm btn-outline-primary">
                 View

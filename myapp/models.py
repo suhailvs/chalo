@@ -4,10 +4,24 @@ from django.db import models
 class User(AbstractUser):
     is_driver=models.BooleanField(default=False)
 
+class StopGroup(models.Model):
+    name = models.CharField(max_length=255)
+    def is_all_near(self, threshold_km=1):
+        from geopy.distance import geodesic
+        stops = list(self.stop_set.all())
+        base = (stops[0].latitude, stops[0].longitude)
+        return all(
+            geodesic(base, (s.latitude, s.longitude)).km <= threshold_km
+            for s in stops
+        )
+    def __str__(self):
+        return self.name
+
 class Stop(models.Model):
+    group = models.ForeignKey(StopGroup, on_delete=models.CASCADE, related_name="stops",null=True, blank=True)
     stop_id = models.CharField(max_length=20, unique=True)
     short_id = models.IntegerField()
-    stop_name = models.CharField(max_length=255)
+    # stop_name = models.CharField(max_length=255)
     stop_address = models.CharField(max_length=255, blank=True)
     stop_lat = models.FloatField()
     stop_lon = models.FloatField()
@@ -16,8 +30,15 @@ class Stop(models.Model):
     station_type = models.CharField(max_length=50)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def display_name(self):
+        if self.group_id and getattr(self, "group", None):
+            return self.group.name
+        return self.stop_id
+
     def __str__(self):
-        return f"{self.stop_name} ({self.stop_id})"
+        return self.display_name
 
 class Route(models.Model):
     short_id = models.IntegerField(unique=True)
@@ -87,4 +108,4 @@ class RouteStop(models.Model):
         ordering = ['order']
 
     def __str__(self):
-        return f'{self.route.route_name} - {self.stop.stop_name}'
+        return f'{self.route.route_name} - {self.stop.display_name}'

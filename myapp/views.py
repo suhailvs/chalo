@@ -1,19 +1,21 @@
 import json
 from datetime import datetime, timezone, timedelta
+from tracemalloc import stop
 from django.db import transaction
 from django.shortcuts import render
 from django.http import JsonResponse,HttpResponse
 from django.template.loader import render_to_string
 from django.db.models import Prefetch
-from .models import Route, Stop, RouteStop, Trip
+from .models import Route, Stop, RouteStop, Trip, StopGroup
 from .utils import route_details, route_live, search_stops
 
 def get_or_create_stop(stop_data):
+    group, _ = StopGroup.objects.get_or_create(name=stop_data.get("stop_name"))
     stop, _created = Stop.objects.update_or_create(
         stop_id=stop_data["stop_id"],
         defaults={
             "short_id": stop_data.get("short_id"),
-            "stop_name": stop_data.get("stop_name", ""),
+            "group": group,
             "stop_address": stop_data.get("stop_address", ""),
             "stop_lat": stop_data.get("stop_lat"),
             "stop_lon": stop_data.get("stop_lon"),
@@ -28,10 +30,10 @@ def route_list(request):
     from_stop = request.GET.get("from_stop",None)
     to_stop = request.GET.get("to_stop",None)
     if from_stop and to_stop:
-        from_stops = RouteStop.objects.filter(stop_id=from_stop).select_related("route")
+        from_stops = RouteStop.objects.filter(stop__group_id=from_stop).select_related("route")
         routes = []
         for from_rs in from_stops:
-            try: to_rs = RouteStop.objects.get(route=from_rs.route,stop_id=to_stop)
+            try: to_rs = RouteStop.objects.get(route=from_rs.route,stop__group_id=to_stop)
             except RouteStop.DoesNotExist: continue
             if from_rs.order < to_rs.order:
                 routes.append(from_rs.route)
@@ -43,7 +45,7 @@ def route_map(request,pk):
     route = Route.objects.get(id=pk)
     stops = route.routestop_set.select_related("stop").order_by("order")
     stops_json = [
-        {'lat': s.stop.stop_lat, 'lng': s.stop.stop_lon, 'name': s.stop.stop_name}
+        {'lat': s.stop.stop_lat, 'lng': s.stop.stop_lon, 'name': s.stop.display_name}
         for s in stops
     ]
     return render(request, 'myapp/map.html', {'polyline': route.polyline,'stops': stops_json})
@@ -74,7 +76,7 @@ def stop_tracking(request):
         v['eta_min'] = v['eta'] // 60
         v['eta_sec'] = v['eta'] % 60
         rs = RouteStop.objects.filter(route__route_id=route_id,stop__stop_id=v['psId']).first()
-        v['psName'] = rs.stop.stop_name if rs else '-'
+        v['psName'] = rs.stop.display_name if rs else '-'
         v['order'] = rs.order
         vehicles.append(v)
     vehicles.sort(key=lambda v: v['order'])
@@ -84,15 +86,16 @@ def stop_tracking(request):
 def stop_search(request):
     term = request.GET.get("term", "")
     matched_ids = [pid for _, score, pid in search_stops(term)]
-    # stops = Stop.objects.filter(id__in=matched_ids)
-    # stops = Stop.objects.filter(stop_name__icontains=term)[:20]
-    stops = Stop.objects.filter(id__in=matched_ids).prefetch_related(
-        Prefetch("routestop_set",queryset=RouteStop.objects.select_related("route"))
-    )
-    results=[]
-    for stop in stops:
-        routes = [rs.route.route_name for rs in stop.routestop_set.all()]
-        results.append({"id": stop.id,"text": f'{stop.stop_name}<br><small>{','.join(routes)}</small>'})
+    stopgroups = StopGroup.objects.filter(id__in=matched_ids)
+    results=[{"id": sg.id,"text": sg.name} for sg in stopgroups]
+    # stops = Stop.objects.filter(group__name__icontains=term)[:20]
+    # stops = Stop.objects.filter(id__in=matched_ids).prefetch_related(
+    #     Prefetch("routestop_set",queryset=RouteStop.objects.select_related("route"))
+    # )
+    # results=[]
+    # for stop in stops:
+    #     routes = [rs.route.route_name for rs in stop.routestop_set.all()]
+    #     results.append({"id": stop.id,"text": f'{stop.display_name}<br><small>{','.join(routes)}</small>'})
     return JsonResponse({"results": results})
 
 @transaction.atomic

@@ -32,11 +32,11 @@
     </div>
     <div class="col-md-3">
       <div class="small text-muted">First Stop</div>
-      <div>{{ route.first_stop.stop_name|default:"-" }}</div>
+      <div>{{ route.first_stop.display_name|default:"-" }}</div>
     </div>
     <div class="col-md-3">
       <div class="small text-muted">Last Stop</div>
-      <div>{{ route.last_stop.stop_name|default:"-" }}</div>
+      <div>{{ route.last_stop.display_name|default:"-" }}</div>
     </div>
   </div>
 
@@ -94,7 +94,7 @@
             {{ forloop.counter }}
           </span>
           <div>
-            <div class="fw-semibold">{{ rs.stop.stop_name }}</div>
+            <div class="fw-semibold">{{ rs.stop.display_name }}</div>
             <div class="small text-muted">{{ rs.stop.stop_address }}</div>
           </div>
         </div>
