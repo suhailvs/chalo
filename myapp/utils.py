@@ -49,3 +49,20 @@ def route_details(route,day):
     print(response.status_code)
     print(response.json())
     return response.json()
+
+
+
+from django.core.cache import cache
+from rapidfuzz import process, fuzz
+
+def get_stop_choices():
+    from .models import Stop
+    choices = cache.get("stop_choices")
+    if choices is None:
+        choices = dict(Stop.objects.values_list("id", "stop_name"))
+        cache.set("stop_choices", choices, timeout=None)  # invalidate on save/delete
+    return choices
+
+def search_stops(query, limit=10):
+    choices = get_stop_choices()
+    return process.extract(query, choices, scorer=fuzz.WRatio, limit=limit)

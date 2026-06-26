@@ -4,8 +4,9 @@ from django.db import transaction
 from django.shortcuts import render
 from django.http import JsonResponse,HttpResponse
 from django.template.loader import render_to_string
+from django.db.models import Prefetch
 from .models import Route, Stop, RouteStop, Trip
-from .utils import route_details, route_live
+from .utils import route_details, route_live, search_stops
 
 def get_or_create_stop(stop_data):
     stop, _created = Stop.objects.update_or_create(
@@ -24,7 +25,18 @@ def get_or_create_stop(stop_data):
     return stop
 
 def route_list(request):
-    routes = Route.objects.select_related("first_stop", "last_stop").order_by("route_name")
+    from_stop = request.GET.get("from_stop",None)
+    to_stop = request.GET.get("to_stop",None)
+    if from_stop and to_stop:
+        from_stops = RouteStop.objects.filter(stop_id=from_stop).select_related("route")
+        routes = []
+        for from_rs in from_stops:
+            try: to_rs = RouteStop.objects.get(route=from_rs.route,stop_id=to_stop)
+            except RouteStop.DoesNotExist: continue
+            if from_rs.order < to_rs.order:
+                routes.append(from_rs.route)
+    else:            
+        routes = Route.objects.select_related("first_stop", "last_stop").order_by("route_name")
     return render(request, "myapp/route_list.html", {"routes": routes})
 
 def route_map(request,pk):
@@ -68,6 +80,20 @@ def stop_tracking(request):
     vehicles.sort(key=lambda v: v['order'])
     html = render_to_string('myapp/tracking_partial.html', {'vehicles': vehicles, 'stop_id': stop_id})
     return HttpResponse(html)
+
+def stop_search(request):
+    term = request.GET.get("term", "")
+    matched_ids = [pid for _, score, pid in search_stops(term)]
+    # stops = Stop.objects.filter(id__in=matched_ids)
+    # stops = Stop.objects.filter(stop_name__icontains=term)[:20]
+    stops = Stop.objects.filter(id__in=matched_ids).prefetch_related(
+        Prefetch("routestop_set",queryset=RouteStop.objects.select_related("route"))
+    )
+    results=[]
+    for stop in stops:
+        routes = [rs.route.route_name for rs in stop.routestop_set.all()]
+        results.append({"id": stop.id,"text": f'{stop.stop_name}<br><small>{','.join(routes)}</small>'})
+    return JsonResponse({"results": results})
 
 @transaction.atomic
 def import_route(request):

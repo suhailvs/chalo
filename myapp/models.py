@@ -14,7 +14,8 @@ class Stop(models.Model):
     city = models.CharField(max_length=100)
     transport_type = models.CharField(max_length=50)
     station_type = models.CharField(max_length=50)
-    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     def __str__(self):
         return f"{self.stop_name} ({self.stop_id})"
 
@@ -37,7 +38,8 @@ class Route(models.Model):
     )
     isPremiumBusRoute = models.BooleanField(default=False)
     polyline = models.TextField(blank=True, help_text="Encoded polyline string for the route path")
-    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     def __str__(self):
         return f"{self.route_name} ({self.route_id})"
 

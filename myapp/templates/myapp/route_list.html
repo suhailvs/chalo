@@ -3,6 +3,8 @@
 {% block title %}Routes{% endblock %}
 {% block css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+
 {% endblock %}
 {% block content %}
 <div class="container py-4">
@@ -27,7 +29,13 @@
     </div>
   </form>
   <h2 class="mb-4">Routes</h2>
-
+  <form method="get" action=".">
+    <select id="fromstop" name="from_stop" style="width:400px;"></select>
+    <select id="tostop" name="to_stop" style="width:400px;"></select>
+    <button type="submit" class="btn btn-primary">Search Routes</button>
+  <a href="/" class="btn btn-primary">Clear</a>
+  </form>
+  
   <div class="text-muted mb-2">
     {{ routes.count }} route{{ routes.count|pluralize }}
   </div>
@@ -74,4 +82,35 @@
   </div>
 
 </div>
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  function createselect2(sid) {
+    $(sid).select2({
+      placeholder: "Search stop",
+      minimumInputLength: 2,
+      ajax: {
+        url: "/stop-search/",
+        dataType: "json",
+        delay: 250,
+        data: function(params) {
+            return {
+                term: params.term
+            };
+        },
+        processResults: function(data) {
+            return data;
+        },
+        cache: true
+      },
+      escapeMarkup: function(markup) {
+        return markup;
+      }
+    });
+  }
+  createselect2("#fromstop");
+  createselect2("#tostop");
+</script>
 {% endblock %}
