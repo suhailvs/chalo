@@ -1,5 +1,5 @@
 import requests
-
+import json
 def route_live(route,stop):
     url = f'https://chalo.com/app/api/vasudha/track/route-live-info/palakkad/{route}?stopIds={stop}'
     headers = {
@@ -13,8 +13,22 @@ def route_live(route,stop):
         'Accept': 'application/json',
     }    
     response = requests.get(url, headers=headers)
-    return response.json()
-
+    data = response.json()
+    # data = {'routeLiveInfo': {'00RgbhC7pLXk8': '{"lSId":"pUEvXzth","_longitude":76.6495,"eta":274,"vNo":"RSC981","bearing":75,"opId":"275","psId":"rvErHuZY","_isHalted":true,"_latitude":10.767645,"psTime":1780918932234,"tS":1780919686234,"sId":"ZnNacAfy"}', '00RdMHB3nXxrd': '{"lSId":"pUEvXzth","_longitude":76.21053,"eta":32,"vNo":"RNK366","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":false,"_latitude":10.517712,"psTime":1780882629068,"tS":1780883080077,"sId":"pUEvXzth"}', '00RdmIkcupHn8': '{"lSId":"pUEvXzth","_longitude":76.210526,"eta":38,"vNo":"RSC981","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517965,"psTime":1780888100352,"tS":1780890913353,"sId":"pUEvXzth"}', '00ReZmcinxYP3': '{"lSId":"pUEvXzth","_longitude":76.210175,"eta":0,"vNo":"RNK366","bearing":1,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517794,"psTime":1780898991004,"tS":1780900274996,"sId":"pUEvXzth"}', '00RgrWC4ayacw': '{"lSId":"pUEvXzth","_longitude":76.210464,"eta":31,"vNo":"RNC217","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517968,"psTime":1780927652911,"tS":1780928757965,"sId":"pUEvXzth"}', '00RddrYIoB7HD': '{"lSId":"pUEvXzth","_longitude":76.21079,"eta":44,"vNo":"RSK237","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517736,"psTime":1780886418746,"tS":1780887054741,"sId":"pUEvXzth"}', '00TjV6EQr1q3X': '{"lSId":"pUEvXzth","_longitude":76.319176,"eta":140,"vNo":"RSC282","bearing":240,"opId":"275","psId":"bpbYOptr","_isHalted":false,"_latitude":10.555163,"psTime":1782522169000,"tS":1782522269000,"sId":"xDXdYaje"}', '00TjcVGv1EKiz': '{"lSId":"pUEvXzth","_longitude":76.50444,"eta":265,"vNo":"RAM216","bearing":238,"opId":"275","psId":"BFBjnuSa","_isHalted":false,"_latitude":10.616202,"psTime":1782522152976,"tS":1782522266984,"sId":"sMXbSLKF"}', '00RexDmGZogfS': '{"lSId":"pUEvXzth","_longitude":76.64946,"eta":416,"vNo":"RSC981","bearing":75,"opId":"275","psId":"rvErHuZY","_isHalted":true,"_latitude":10.767635,"psTime":0,"tS":1780898740308,"sId":"ZnNacAfy"}', '00RezNjY7SdXh': '{"lSId":"pUEvXzth","_longitude":76.21001,"eta":0,"vNo":"RRA890","bearing":1,"opId":"275","psId":"rOvVlRSW","_isHalted":false,"_latitude":10.517722,"psTime":1780900901700,"tS":1780902064183,"sId":"pUEvXzth"}', '00Rhjk8R8CY2K': '{"lSId":"pUEvXzth","_longitude":76.649155,"eta":301,"vNo":"RSC981","bearing":64,"opId":"275","psId":"rvErHuZY","_isHalted":false,"_latitude":10.767301,"psTime":0,"tS":1780933813158,"sId":"ZnNacAfy"}', '00Re7ILFVaeCU': '{"lSId":"pUEvXzth","_longitude":76.210686,"eta":43,"vNo":"RSC852","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517736,"psTime":1780891934792,"tS":1780892572795,"sId":"pUEvXzth"}', '00Tjb6g53daWC': '{"lSId":"pUEvXzth","_longitude":76.44585,"eta":139,"vNo":"RNK366","bearing":244,"opId":"275","psId":"xxKwFkKC","_isHalted":false,"_latitude":10.587664,"psTime":1782521973202,"tS":1782522260189,"sId":"rxvrfgTR"}', '00TjhCEKXcSiz': '{"lSId":"pUEvXzth","_longitude":76.59327,"eta":190,"vNo":"RNC630","bearing":199,"opId":"275","psId":"oMjrxmzh","_isHalted":false,"_latitude":10.704097,"psTime":1782522187995,"tS":1782522264332,"sId":"KQnDEOXC"}', '00ReipzXZOBN5': '{"lSId":"pUEvXzth","_longitude":76.210686,"eta":31,"vNo":"RSE560","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.517716,"psTime":1780898548707,"tS":1780899147662,"sId":"pUEvXzth"}', '00Rf069J8Hk5F': '{"lSId":"pUEvXzth","_longitude":76.21045,"eta":34,"vNo":"RSK237","bearing":268,"opId":"275","psId":"rOvVlRSW","_isHalted":true,"_latitude":10.51807,"psTime":1780903580672,"tS":1780904709734,"sId":"pUEvXzth"}', '00TjMoKG6CViF': '{"lSId":"pUEvXzth","_longitude":76.21533,"eta":96,"vNo":"RSE560","bearing":71,"opId":"275","psId":"pBiZNSPH","_isHalted":false,"_latitude":10.52241,"psTime":1782522106479,"tS":1782522267474,"sId":"nvEAADNa"}'}, 'stopsEta': {'rvErHuZY': {'00RgbhC7pLXk8': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC981","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780919629229}', '00RdMHB3nXxrd': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RNK366","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780883080077}', '00RdmIkcupHn8': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC981","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780890830341}', '00ReZmcinxYP3': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RNK366","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780900227996}', '00RgrWC4ayacw': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RNC217","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780928652910}', '00RddrYIoB7HD': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSK237","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780886968743}', '00TjV6EQr1q3X': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC282","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1782522269000}', '00TjcVGv1EKiz': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RAM216","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1782522266984}', '00RexDmGZogfS': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC981","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780898693308}', '00RezNjY7SdXh': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RRA890","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780902064183}', '00Rhjk8R8CY2K': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC981","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780933766164}', '00Re7ILFVaeCU': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSC852","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780892554788}', '00Tjb6g53daWC': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RNK366","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1782522260189}', '00TjhCEKXcSiz': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RNC630","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1782522208018}', '00ReipzXZOBN5': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSE560","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780899070659}', '00Rf069J8Hk5F': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSK237","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1780904641747}', '00TjMoKG6CViF': '{"lSId":"pUEvXzth","eta":-1,"isHalted":false,"vNo":"RSE560","ag":"ksrtc","dist":0,"dest":"Thrissur Bus Stand","rN":"Palakkad-Thrissur","tS":1782522247482}'}}}
+    return data
+    
+def remove_duplicates(data):
+    # remove_duplicate_bus_no_with_latest_ts
+    latest = {}
+    for key, raw_value in data.items():
+        if not raw_value:
+            continue
+        entry = json.loads(raw_value)
+        v_no = entry.get("vNo")
+        ts = entry.get("tS", 0)
+        if v_no not in latest or ts > latest[v_no][1].get("tS", 0):
+            latest[v_no] = (key, entry)
+    return {key: entry for key, (key, entry) in latest.items()}
 
 def route_details(route,day):
     '''
@@ -46,8 +60,8 @@ def route_details(route,day):
     }
     params = {'route_id': route,'day': day}
     response = requests.get(url, headers=headers, cookies=cookies, params=params)
-    print(response.status_code)
-    print(response.json())
+    print(response.status_code,day)
+    print(response.json())    
     return response.json()
 
 

@@ -63,13 +63,9 @@
             <td>{{ route.first_stop.display_name|default:"-" }}</td>
             <td>{{ route.last_stop.display_name|default:"-" }}</td>
             <td class="text-end">
-              <a href="{% url 'route_detail' route.id %}" class="btn btn-sm btn-outline-primary">
-                View
-              </a>
-              <a href="{% url 'route_map' route.id %}" class="btn btn-sm btn-outline-primary">
-                Map
-              </a>
-              
+              <a href="{% url 'route_detail' route.id %}" class="btn btn-sm btn-outline-primary">View</a>
+              <a href="{% url 'route_map' route.id %}" class="btn btn-sm btn-outline-primary">Map</a>
+              <a href="{% url 'route_detail2' route.id %}" class="btn btn-sm btn-outline-primary">2</a>
             </td>
           </tr>
         {% empty %}

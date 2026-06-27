@@ -1,0 +1,18 @@
+{
+    "routeLiveInfo": {
+        "00RfpZwmslqfv": "{'lSId':'pUEvXzth','_longitude':76.21028,'eta':28,'vNo':'RAK581','bearing':262,'opId':'275','psId':'rOvVlRSW','_isHalted':true,'_latitude':10.517712,'psTime':1780914406392,'tS':1780915558386,'sId':'pUEvXzth'}",
+        "00ReLYXUqsIlM": "{'lSId':'pUEvXzth','_longitude':76.21024,'eta':0,'vNo':'RSA968','bearing':1,'opId':'275','psId':'rOvVlRSW','_isHalted':true,'_latitude':10.517707,'psTime':1780895165000,'tS':1780896305000,'sId':'pUEvXzth'}",
+        "00Rhxn6U7astc": "{'lSId':'pUEvXzth','_longitude':76.48022,'eta':74,'vNo':'RAK581','bearing':0,'opId':'275','psId':'YunlQLto','_isHalted':false,'_latitude':10.594246,'psTime':1780935871894,'tS':1780935918889,'sId':'xxKwFkKC'}",
+        "00Rh9Y2mECljs": "{'lSId':'pUEvXzth','_longitude':76.210144,'eta':22,'vNo':'RAK581','bearing':262,'opId':'275','psId':'rOvVlRSW','_isHalted':true,'_latitude':10.517418,'psTime':1780931204910,'tS':1780932748883,'sId':'pUEvXzth'}",
+        "00Rh2Df1lEabu": "{'lSId':'pUEvXzth','_longitude':76.48022,'eta':75,'vNo':'RAC261','bearing':358,'opId':'275','psId':'YunlQLto','_isHalted':false,'_latitude':10.594148,'psTime':1780927267759,'tS':1780927316756,'sId':'xxKwFkKC'}"
+    },
+    "stopsEta": {
+        "sMXbSLKF": {
+            "00RfpZwmslqfv": "{'lSId':'pUEvXzth','eta':-1,'isHalted':false,'vNo':'RAK581','ag':'ksrtc','dist':0,'dest':'Thrissur Bus Stand','rN':'Palakkad-Thrissur','tS':1780915530380}",
+            "00ReLYXUqsIlM": "{'lSId':'pUEvXzth','eta':-1,'isHalted':false,'vNo':'RSA968','ag':'ksrtc','dist':0,'dest':'Thrissur Bus Stand','rN':'Palakkad-Thrissur','tS':1780896215000}",
+            "00Rhxn6U7astc": "{'lSId':'pUEvXzth','eta':-1,'isHalted':false,'vNo':'RAK581','ag':'ksrtc','dist':0,'dest':'Thrissur Bus Stand','rN':'Palakkad-Thrissur','tS':1780935871894}",
+            "00Rh9Y2mECljs": "{'lSId':'pUEvXzth','eta':-1,'isHalted':false,'vNo':'RAK581','ag':'ksrtc','dist':0,'dest':'Thrissur Bus Stand','rN':'Palakkad-Thrissur','tS':1780932650911}",
+            "00Rh2Df1lEabu": "{'lSId':'pUEvXzth','eta':-1,'isHalted':false,'vNo':'RAC261','ag':'ksrtc','dist':0,'dest':'Thrissur Bus Stand','rN':'Palakkad-Thrissur','tS':1780927267759}"
+        }
+    }
+}
