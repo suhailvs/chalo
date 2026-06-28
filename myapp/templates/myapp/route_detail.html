@@ -113,33 +113,3 @@
 
 </div>
 {% endblock %}
-
-{% block js %}
-
-<script>
-  $(document).on('click', '.stop-item', function () {
-    const $item = $(this);
-    const $panel = $item.find('.tracking-panel');
-    const stopId = $item.data('stop-id');
-
-    // toggle off if already open
-    if ($panel.is(':visible')) {
-      $panel.slideUp();
-      return;
-    }
-
-    // close any other open panels
-    $('.tracking-panel').slideUp();
-
-    $.ajax({
-      url: `/tracking/stop/?stop=${stopId}&route={{route.route_id}}`,
-      success: function (data) {
-        $panel.html(data).slideDown();
-      },
-      error: function () {
-        $panel.html('<div class="small text-danger">Failed to load tracking data.</div>').slideDown();
-      }
-    });
-  });
-</script>
-{% endblock %}

@@ -67,10 +67,10 @@ def route_live_status(request, pk):
     raw_data = remove_duplicates(route_live(route.route_id,route.first_stop.stop_id)['routeLiveInfo'])
     current_time = int(datetime.now().timestamp() * 1000)    
     ms_to_time = lambda ms: datetime.fromtimestamp(ms / 1000, tz=timezone(timedelta(hours=5, minutes=30))).strftime('%H:%M:%S')
-    
     buses_by_stop = {}
     for bus in raw_data.values():
         if current_time - bus["tS"] > 15 * 60 * 1000:continue
+        name=Stop.objects.get(stop_id=bus['psId']).group.name
         buses_by_stop.setdefault(bus['psId'], []).append({
             "vNo": bus["vNo"],
             "psTime_fmt": ms_to_time(bus["psTime"]),
@@ -78,12 +78,8 @@ def route_live_status(request, pk):
             "eta_min": bus["eta"] // 60,
             "eta_sec": bus["eta"] % 60,
             "psId": bus["psId"],
-            "psName":"PS Name",
+            "message":f"Left {name} {(current_time - bus['psTime']) // 1000} seconds ago",
         })
-        # v = {k.lstrip('_'): val for k, val in bus.items()}
-        # rs = RouteStop.objects.filter(route__route_id=route_id,stop__stop_id=v['psId']).first()
-        # v['psName'] = rs.stop.display_name if rs else '-'
-        # v['order'] = rs.order if rs else 9999
 
     stops_data = []
     for rs in route_stops:
@@ -94,30 +90,9 @@ def route_live_status(request, pk):
             "buses": buses_by_stop.get(stop.stop_id, []),
         })
     import time
-    time.sleep(2)
+    time.sleep(5)
     return JsonResponse({"route_id": route.route_id, "stops": stops_data})
 
-def stop_tracking(request):
-    stop_id = request.GET['stop']
-    route_id = request.GET['route']
-    raw_data = remove_duplicates(route_live(route_id,stop_id)['routeLiveInfo'])
-    current_time = int(datetime.now().timestamp() * 1000)    
-    ms_to_time = lambda ms: datetime.fromtimestamp(ms / 1000, tz=timezone(timedelta(hours=5, minutes=30))).strftime('%H:%M:%S')
-    vehicles = []
-    for bus in raw_data.values():
-        if current_time - bus["tS"] > 15 * 60 * 1000:continue
-        v = {k.lstrip('_'): val for k, val in bus.items()}
-        v['psTime_fmt'] = ms_to_time(v['psTime'])
-        v['tS_fmt'] = ms_to_time(v['tS'])
-        v['eta_min'] = v['eta'] // 60
-        v['eta_sec'] = v['eta'] % 60
-        rs = RouteStop.objects.filter(route__route_id=route_id,stop__stop_id=v['psId']).first()
-        v['psName'] = rs.stop.display_name if rs else '-'
-        v['order'] = rs.order if rs else 9999
-        vehicles.append(v)
-    vehicles.sort(key=lambda v: v['order'])
-    html = render_to_string('myapp/tracking_partial.html', {'vehicles': vehicles, 'stop_id': stop_id})
-    return HttpResponse(html)
 
 def stop_search(request):
     term = request.GET.get("term", "")

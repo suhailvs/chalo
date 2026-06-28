@@ -68,7 +68,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 <script>
 const API_URL = "{% url 'route_live_status' route.id %}";
+let targetBus = "RPE745";
 
+function scrollToBus(busNumber) {
+  const el = document.getElementById(`bus-${busNumber}`);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); 
+}
 function cell(label, content) {
   return `<div>
     <p class="info-label text-uppercase text-secondary mb-0">${label}</p>
@@ -78,12 +83,12 @@ function cell(label, content) {
 
 function busCard(b) {
   return `
-  <div class="rounded-3 p-2 mb-2 border" style="background:#EAF2FB;border-color:#A8C8E8!important">
+  <div id="bus-${b.vNo}" class="rounded-3 p-2 mb-2 border" style="background:#EAF2FB;border-color:#A8C8E8!important">
     <div class="d-flex align-items-center justify-content-between mb-2 gap-2">
       <span class="fw-semibold small text-dark">
-        <i class="ti ti-bus text-primary me-1"></i>${b.vNo} &middot; ${b.psTime_fmt}
+        <i class="ti ti-bus text-primary me-1"></i>${b.vNo}
       </span>
-      <span class="badge rounded-pill small" style="background:#ddeefa;color:#1C5E8A;border:1px solid #A8C8E8">Running</span>
+      <span class="badge rounded-pill small" style="background:#ddeefa;color:#1C5E8A;border:1px solid #A8C8E8">${b.message}</span>
     </div>
     <div class="row row-cols-3 g-2">
       <div class="col">${cell("ETA",b.eta_min + ":" + b.eta_sec)}</div>
@@ -123,6 +128,10 @@ function fetchAndRender() {
   $.ajax({url: API_URL,method: "GET",dataType: "json"})
   .done(function (data) {
     renderStops(data.stops);
+    if (targetBus){      
+      scrollToBus(targetBus);
+      targetBus = null; // only scroll once on initial load
+    }
   })
   .fail(function (xhr) {
     $("#routeArea").html(
